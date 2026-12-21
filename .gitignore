@@ -1,0 +1,30 @@
+# Moteurs, installations locales et profils générés
+/llama/
+/Strata/
+/Strata-components/
+/Strata-data/
+/install/
+/Installateurs/
+/journaux/
+/models/
+*.log
+*.part
+*.gguf
+*.strata
+*.safetensors
+*.bin
+*.zip
+*.exe
+*.dll
+
+# Environnement local
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+Thumbs.db
+Desktop.ini

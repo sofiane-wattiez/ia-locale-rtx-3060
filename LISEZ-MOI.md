@@ -1,0 +1,49 @@
+# IA locale sur RTX 3060
+
+Double-clique sur **Lancer IA.cmd** et tape le numéro voulu. Une page de discussion s’ouvre dans le navigateur. Garde la fenêtre de commande ouverte. Pour changer de modèle, reviens dans cette fenêtre et appuie sur **Entrée** pour libérer la mémoire avant de faire un autre choix.
+
+| Choix | Modèle | Moteur | Utilisation |
+|---|---|---|---|
+| 1 | Qwen3.5 9B Huihui Abliterated | llama.cpp CUDA | Discussion, rédaction, analyse d’images |
+| 2 | Qwen3-VL 8B Instruct Uncensored | llama.cpp CUDA | Photos, captures d’écran, documents en image |
+| 3 | Qwen4 35B A3B Compact Uncensored | Strata CUDA | Modèle plus grand avec une partie des données en RAM |
+| 4 | Arrêt du profil Qwen4 | Strata | Si tu as fermé la fenêtre avant d’arrêter le serveur |
+| 5 et 6 | Les modèles 1 et 2 en mode mixte | llama.cpp CUDA et CPU | Pour laisser plus de mémoire graphique à un autre programme |
+
+## Utilisation
+
+- **Texte et image** — joins ton image dans la discussion et pose ta question. Pour un texte très petit, recadre la zone à lire.
+- **Un seul modèle à la fois** — fermer l’onglet du navigateur laisse le serveur actif. La commande d’arrêt se trouve dans le lanceur.
+- **Accès local** — en cas de problème avec l’ouverture du navigateur, utilise [le chat des choix 1, 2, 5 ou 6](http://127.0.0.1:8091/) ou [le chat Strata](http://127.0.0.1:8092/) après le démarrage. Pour une application compatible OpenAI, ajoute `/v1` à l’adresse, sans double barre. Les modèles disponibles sont listés sur `/v1/models`.
+- **Confidentialité** — les serveurs écoutent uniquement sur ce PC. Évite d’activer des outils distants si tu veux garder les échanges en local. L’historique peut rester dans le navigateur.
+- **Versions communautaires** — les auteurs ont modifié les modèles pour réduire les refus. Certains refus restent possibles. Vérifie les informations importantes et les commandes proposées par les modèles.
+
+## Réglages et mesures
+
+La RTX 3060 dispose de 12 Go de mémoire vidéo. La RAM système de 64 Go est accessible au Ryzen 5 5600X. Elle offre de la capacité supplémentaire, avec des transferts plus lents que la VRAM.
+
+Les choix 1 et 2 chargent toutes les couches sur la RTX. Leurs deux variantes mixtes mettent 22 couches sur la carte et confient les autres ainsi que la vision au processeur. Les quatre utilisent un contexte de 8 192 jetons, un seul utilisateur à la fois et le raisonnement explicite désactivé.
+
+| Test de génération de 64 jetons en français | GPU | Mixte |
+|---|---:|---:|
+| Qwen3.5 9B Q5_K_M | 48,1 jetons/s | 11,5 jetons/s |
+| Qwen3-VL 8B Q5_K_M | 51,8 jetons/s | 10,8 jetons/s |
+
+Le choix 3 utilise le profil **Qwen4-3060-UC** avec un contexte de 32 768 jetons, la vision et le partage automatique entre VRAM et RAM. Strata a mesuré **39,8 jetons/s** sur le même essai. Son journal indique 5,38 Gio de cache sur la carte et 4,61 Gio de RAM réservés aux experts du modèle. La VRAM totale utilisée pendant le test, bureau Windows compris, était d’environ 10,4 Gio.
+
+Ces mesures ponctuelles excluent le chargement et le traitement de la demande. Les cinq configurations ont répondu 42 à la question « 17 + 25 » et identifié le bleu d’une image synthétique. Le débit varie avec la longueur de la discussion et les autres programmes ouverts.
+
+## Fichiers
+
+L’ensemble des modèles et des données préparées occupe environ 44,7 Go sur E:. Le profil Strata est enregistré dans le compte Windows actuel. Garde le projet et les modèles à leur emplacement pour conserver les chemins du profil.
+
+- Modèles 9B et 8B et projecteurs vision F16 dans `E:\LocalAI-Lab\models\Qwen-3060`.
+- Qwen4, sa table PLE Q4 et ses fichiers de travail dans `E:\LocalAI-Lab\models\Strata\Qwen4-Compact-Uncensored`. Conserve aussi les fichiers convertis par Strata.
+- Les dossiers **llama**, **Strata**, **Strata-components** et **install** font partie de l’installation. Le lanceur utilise Python 3.12 livré avec Strata. Aucun changement de Python système ou d’Ollama n’est requis.
+- **journaux** contient les traces de démarrage et les mesures de llama.cpp. **Installateurs** regroupe les téléchargements d’installation. L’interface de bureau Strata est facultative. Le menu utilise la version Terminal et le navigateur.
+
+## Provenance
+
+Les modèles 9B et 8B sont des fichiers GGUF de [Huihui Qwen3.5 Abliterated](https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF) et [Qwen3-VL Instruct Uncensored](https://huggingface.co/mradermacher/Qwen3-VL-8B-Instruct-Uncensored-GGUF). Ces deux architectures sont refusées par le moteur natif de cette version de Strata. Leurs modes GPU et mixte fonctionnent avec [llama.cpp b13368](https://github.com/ggml-org/llama.cpp/releases/tag/b13368).
+
+[Qwen4 Compact Uncensored de ddolyniuk](https://huggingface.co/ddolyniuk/Qwen4-35B-A3B-Compact-Uncensored-Strata) utilise les [modules officiels Qwen4](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) et [Strata](https://github.com/Niko1221/Strata/releases/tag/v0.2.36). Les fichiers de poids ont été vérifiés avec les empreintes SHA-256 publiées.
