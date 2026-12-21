@@ -6,7 +6,7 @@ Lanceur Windows pour discuter en français et analyser des images avec trois var
 
 1. Sur Windows 10 ou 11 x64, vérifie que le [pilote NVIDIA](https://www.nvidia.com/fr-fr/drivers/) est installé et à jour. Prévois une connexion Internet et **60 Go libres sur un SSD**. Choisis un chemin court et accessible en écriture, par exemple `D:\IA\ia-locale-rtx-3060`.
 2. Dans le dossier cloné, double-clique sur **Installer IA.cmd**. Laisse la fenêtre ouverte jusqu’au message de fin. Si Windows demande l’autorisation d’installer le redistribuable Visual C++ de Microsoft, vérifie le nom de l’éditeur.
-3. Double-clique sur **Lancer IA.cmd** et choisis le modèle. Le navigateur ouvre l’interface locale. Voir le [guide et les mesures de débit](LISEZ-MOI.md).
+3. Double-clique sur **Lancer IA.cmd** et choisis le modèle. Le navigateur ouvre l’interface locale. Le choix **7** affiche le matériel et les réglages prévus sans charger de modèle.
 
 Git télécharge les scripts lors du clonage. L’installation démarre uniquement quand tu lances le fichier de commande. Les modèles et les moteurs restent hors du dépôt.
 
@@ -34,6 +34,16 @@ Si le transfert s’interrompt, relance la même commande. Les fichiers complets
 
 Pour contrôler les téléchargements conservés, CUDA et le plan de lancement de Strata sans lancer de modèle, utilise `.\Installer IA.cmd -CheckOnly`. Le pilote graphique reste géré par Windows ou NVIDIA.
 
+## Réglages automatiques
+
+L’installation et chaque lancement relisent le nom du GPU NVIDIA, la VRAM totale et libre, la RAM totale et disponible ainsi que le nombre de cœurs physiques. En présence de plusieurs cartes NVIDIA, le lanceur privilégie celle qui offre le plus de VRAM libre. Il vise une seule discussion locale. Un jeu ou un autre modèle ouvert peut donc changer les réglages du prochain démarrage.
+
+- Les choix **1 et 2** adaptent le contexte, les lots de traitement et le nombre de threads. llama.cpp ajuste les couches en fonction de la mémoire, avec une marge cible de 1 024 Mio. La vision passe au processeur si la carte manque de place.
+- Les choix **5 et 6** limitent le nombre de couches sur la carte pour en laisser davantage à d’autres logiciels. Ils utilisent plus de RAM et sont généralement plus lents.
+- Le choix **3** adapte le contexte, le traitement de la demande, le cache des conversations et le placement de la vision. Strata détermine combien d’experts du modèle peuvent rester en VRAM. La [documentation des réglages](LISEZ-MOI.md) détaille les compromis.
+
+Les réglages sont des estimations pour les trois fichiers du dépôt. Ils ne changent pas en cours de discussion. En cas de manque de mémoire, fermer les applications gourmandes puis relancer le modèle. La détection repose sur NVIDIA et Windows x64.
+
 ## Menu
 
 | Choix | Modèle | Interface |
@@ -45,6 +55,8 @@ Pour contrôler les téléchargements conservés, CUDA et le plan de lancement d
 Les choix 5 et 6 libèrent une partie de la VRAM en utilisant le processeur et la RAM. Le choix 4 arrête Strata. Lancer un seul modèle à la fois.
 
 ## Tests de llama.cpp
+
+Les tests de sélection des réglages fonctionnent sans GPU et sans poids de modèles avec `python test_hardware.py` (Python 3.10 ou plus récent).
 
 Une fois Strata arrêté, lancer ces deux tests depuis PowerShell. Chacun démarre son modèle, vérifie le texte et la vision, mesure le débit puis arrête le serveur.
 

@@ -22,7 +22,7 @@ echo.
 echo    IA LOCALE    /    Qwen et Strata
 echo    ----------------------------------------------------
 echo.
-echo    GPU    Texte et images
+echo    AUTOMATIQUE    Texte et images
 echo      1    Qwen3.5 9B    Huihui Abliterated
 echo      2    Qwen3-VL 8B   Instruct Uncensored
 echo.
@@ -34,12 +34,18 @@ echo    MODE MIXTE    Si la memoire graphique est occupee
 echo      5    Qwen3.5 9B    GPU + processeur et RAM
 echo      6    Qwen3-VL 8B   GPU + processeur et RAM
 echo.
+echo      7    Voir le materiel et les reglages automatiques
 echo      0    Quitter
 echo.
-choice /c 1234560 /n /m "    Choix [1-6 ou 0] ? "
+choice /c 12345670 /n /m "    Choix [1-7 ou 0] ? "
 set "n=%errorlevel%"
-if %n% GEQ 7 exit /b 0
+if %n% GEQ 8 exit /b 0
 if %n% EQU 0 exit /b 0
+if %n% EQU 7 (
+    "%~dp0Strata\python\python.exe" -I -X utf8 "%~dp0hardware.py"
+    pause
+    goto menu
+)
 if %n% EQU 4 goto stop
 if %n% EQU 3 goto strata
 if %n% EQU 1 set "opts=9b"
@@ -57,7 +63,7 @@ if errorlevel 1 (
     goto menu
 )
 echo Demarrage de Strata sur http://127.0.0.1:8092
-call "%STRATA_CMD%" launch --preset Qwen4-3060-UC --no-tui --open
+"%~dp0Strata\python\python.exe" -I -X utf8 "%~dp0hardware.py" strata --preset Qwen4-3060-UC --no-tui --open
 if errorlevel 1 (
     pause
     goto menu

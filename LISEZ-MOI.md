@@ -9,6 +9,7 @@ Double-clique sur **Lancer IA.cmd** et tape le numéro voulu. Une page de discus
 | 3 | Qwen4 35B A3B Compact Uncensored | Strata CUDA | Modèle plus grand avec une partie des données en RAM |
 | 4 | Arrêt du profil Qwen4 | Strata | Si tu as fermé la fenêtre avant d’arrêter le serveur |
 | 5 et 6 | Les modèles 1 et 2 en mode mixte | llama.cpp CUDA et CPU | Pour laisser plus de mémoire graphique à un autre programme |
+| 7 | Diagnostic | Sans chargement | Consulter la RAM, la VRAM et les réglages prévus |
 
 ## Utilisation
 
@@ -20,9 +21,26 @@ Double-clique sur **Lancer IA.cmd** et tape le numéro voulu. Une page de discus
 
 ## Réglages et mesures
 
-La RTX 3060 dispose de 12 Go de mémoire vidéo. La RAM système de 64 Go est accessible au Ryzen 5 5600X. Elle offre de la capacité supplémentaire, avec des transferts plus lents que la VRAM.
+Le choix **7** indique les valeurs estimées à cet instant. Pour une mesure représentative, arrête le modèle précédent. Le lanceur recalcule les réglages lorsque tu choisis un modèle. Il utilise jusqu’à 12 cœurs physiques pour llama.cpp et conserve le raisonnement explicite désactivé.
 
-Les choix 1 et 2 chargent toutes les couches sur la RTX. Leurs deux variantes mixtes mettent 22 couches sur la carte et confient les autres ainsi que la vision au processeur. Les quatre utilisent un contexte de 8 192 jetons, un seul utilisateur à la fois et le raisonnement explicite désactivé.
+Les choix **1 et 2** utilisent un contexte de 4 096 à 65 536 jetons. Qwen3-VL consomme davantage de VRAM par jeton que Qwen3.5. Le lanceur réduit le contexte avant de déplacer le calcul vers le processeur. Les choix **5 et 6** confient au maximum deux tiers des couches au GPU et utilisent la vision sur processeur. Avec moins de 8 Gio de RAM disponibles, le contexte des deux modèles est plafonné à 8 192 jetons.
+
+Pour **Qwen4**, la capacité de conversation et le nombre de jetons traités par lot dépendent des deux mémoires. Le lanceur applique la première ligne compatible avec les ressources disponibles.
+
+| VRAM libre | RAM disponible | Contexte | Lot de lecture |
+|---|---|---:|---:|
+| Au moins 15 Gio | Au moins 24 Gio | 65 536 | 4 096 |
+| Au moins 9 Gio | Au moins 16 Gio | 32 768 | 4 096 |
+| Au moins 7 Gio | Au moins 12 Gio | 16 384 | 2 048 |
+| Autres cas | Autres cas | 8 192 | 1 024 |
+
+La vision est demandée sur le GPU à partir de 15 Gio de VRAM libres. Le cache des conversations précédentes est désactivé sous 16 Gio de RAM disponibles, limité à 1 Gio à partir de 16 Gio et à 4 Gio à partir de 28 Gio. Sous 6 Gio de VRAM libres ou 12 Gio de RAM disponibles, le lanceur signale un risque de lenteur ou d’échec du chargement. Ces seuils sont des estimations.
+
+Strata place automatiquement les experts de Qwen4 entre VRAM et RAM. La table PLE Q4 reste sur le SSD. Sur le PC de référence, trois générations de 128 jetons ont donné une médiane de 39,9 jetons/s en lecture directe et de 36,5 jetons/s avec la table verrouillée en RAM. La lecture directe a aussi évité de réserver 10,7 Gio de RAM supplémentaires. Ces résultats dépendent du disque et de la charge du PC.
+
+### Mesures de référence sur la RTX 3060
+
+Les mesures suivantes ont été réalisées avant l’ajout de la détection automatique, sur une RTX 3060 de 12 Go avec 64 Go de RAM et un Ryzen 5 5600X. Le contexte des modèles 9B et 8B était fixé à 8 192 jetons, avec 22 couches sur la carte en mode mixte.
 
 | Test de génération de 64 jetons en français | GPU | Mixte |
 |---|---:|---:|

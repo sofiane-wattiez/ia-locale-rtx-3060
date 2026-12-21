@@ -5,14 +5,19 @@ import base64
 import gzip
 import io
 import json
+import os
 import socket
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
 import webbrowser
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))  # Le menu démarre Python avec -I.
+from hardware import describe, detect, llama_plan, show_llama
+
 CONFIG = ROOT / "install" / "models.txt"
 LEGACY = Path(r"E:\LocalAI-Lab\models")
 if CONFIG.is_file():
@@ -81,18 +86,20 @@ def run(opts):
             raise RuntimeError(f"Port {PORT} occupé. Ferme l'autre lanceur avant de changer de modèle.")
     folder = ROOT / "journaux"
     folder.mkdir(exist_ok=True)
-    mode = "mixte" if opts.ram else "gpu"
+    pc = detect()
+    describe(pc)
+    plan = llama_plan(pc, opts.model, opts.ram)
+    show_llama(name, plan)
+    mode = "mixte" if opts.ram else "auto"
     log = folder / f"{opts.model}-{mode}.log"
     args = [str(exe), "-m", str(weights), "--mmproj", str(projector), "--alias", name,
             "--host", "127.0.0.1", "--port", str(PORT), "--offline", "--no-agent",
             "--no-ui-mcp-proxy", "--cors-origins", "localhost",
-            "-c", "8192", "-np", "1", "-t", "6", "-fa", "on",
-            "-ngl", "22" if opts.ram else "all", "--reasoning", "off"]
-    if opts.ram:
-        args += ["--no-mmproj-offload"]
+            "-np", "1", "-fa", "on", "--reasoning", "off", *plan.arguments()]
     print(f"{name} | {mode} | Chargement…\nJournal : {log}", flush=True)
     with log.open("w", encoding="utf-8") as out:
-        proc = subprocess.Popen(args, cwd=exe.parent, stdout=out, stderr=subprocess.STDOUT)
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=pc.gpu.uuid)
+        proc = subprocess.Popen(args, cwd=exe.parent, env=env, stdout=out, stderr=subprocess.STDOUT)
         try:
             deadline = time.monotonic() + 180
             while proc.poll() is None and time.monotonic() < deadline:

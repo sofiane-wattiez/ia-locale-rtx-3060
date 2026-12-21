@@ -111,11 +111,10 @@ function Invoke-Installation {
     }
     $gpu = @(nvidia-smi.exe --query-gpu=name,driver_version,memory.total --format=csv,noheader,nounits)
     if ($LASTEXITCODE -or !$gpu.Count) { throw 'Carte NVIDIA inaccessible. Verifie le pilote.' }
-    $card, $driver, $memory = $gpu[0] -split ',\s*'
+    $driver = ($gpu[0] -split ',\s*')[-2]
     if ([version]$driver -lt [version]'551.61') { throw 'Mets a jour le pilote NVIDIA avant de continuer (CUDA 12.4 ou 13.5).' }
     $cuda = if ([version]$driver -ge [version]'580.0') { '13.5' } else { '12.4' }
-    Write-Host "GPU : $card ($memory Mio), pilote $driver, CUDA $cuda"
-    if ([int]$memory -lt 11000) { Write-Warning 'Moins de 12 Go de VRAM. Les modes mixtes 5 et 6 sont conseilles.' }
+    Write-Host "Pilote NVIDIA $driver, CUDA $cuda"
     Write-Host "Dossier des modeles : $ModelDir"
     $entries = @($manifest | Where-Object { !$_.cuda -or $_.cuda -eq $cuda })
     foreach ($entry in $entries) {
@@ -147,6 +146,10 @@ function Invoke-Installation {
     if ($LASTEXITCODE -or ($devices -join ' ') -notmatch 'CUDA\d+:') { throw "CUDA indisponible : $devices" }
     & "$PSScriptRoot\Strata\python\python.exe" -I -c 'import PIL,requests,numpy,psutil'
     if ($LASTEXITCODE) { throw 'Python portable de Strata incomplet.' }
+    $python = "$PSScriptRoot\Strata\python\python.exe"
+    $hardware = "$PSScriptRoot\hardware.py"
+    & $python -I -X utf8 $hardware
+    if ($LASTEXITCODE) { throw 'Impossible de detecter la configuration.' }
     Write-Host '[2/4] Modeles et vision (environ 38 Go au premier telechargement). Verification SHA-256.'
     foreach ($entry in $entries) {
         if (!$entry.folder) { Get-Asset $entry $entry.destination }
@@ -166,14 +169,14 @@ function Invoke-Installation {
             $env:STRATA_PROFILE_DIR = $null
             $env:STRATA_SETTINGS_FILE = $null
         }
-        & $strata launch --preset $preset --plan
+        & $python -I -X utf8 $hardware strata --preset $preset --plan
         if ($LASTEXITCODE) { throw 'Profil absent ou incomplet.' }
         Write-Host '[4/4] Verification terminee sans demarrer de serveur.'
         return
     }
 
     [void][IO.Directory]::CreateDirectory($env:STRATA_INSTALL_DIR)
-    & $strata launch --model-path $model --custom-label Qwen4-Compact-Uncensored --data-dir $env:STRATA_DATA_DIR --context 32k --port 8092 --parallel 1 --ple q4 --access local --mtp off --effort off --vision cpu --save-preset $preset --no-tui --yes
+    & $python -I -X utf8 $hardware strata --model-path $model --custom-label Qwen4-Compact-Uncensored --data-dir $env:STRATA_DATA_DIR --port 8092 --ple q4 --access local --mtp off --effort off --save-preset $preset --no-tui --yes
     if ($LASTEXITCODE) { throw 'Echec de la preparation de Qwen4. Consulter le message de Strata ci-dessus.' }
     try {
         Write-Host '[4/4] Controle du serveur local Qwen4 et arret'
