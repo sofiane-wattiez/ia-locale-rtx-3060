@@ -1,0 +1,119 @@
+[
+  {
+    "path": "llama-b13368-bin-win-cuda-13.5-x64.zip",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-cuda-13.5-x64.zip",
+    "size": 229711961,
+    "sha256": "587ec596e095bfdfa796197e47a8cd7116e580bf654d853f46fa5dd6e4efe70e",
+    "folder": "llama",
+    "cuda": "13.5"
+  },
+  {
+    "path": "cudart-llama-bin-win-cuda-13.5-x64.zip",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/cudart-llama-bin-win-cuda-13.5-x64.zip",
+    "size": 426314199,
+    "sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba",
+    "folder": "llama",
+    "cuda": "13.5"
+  },
+  {
+    "path": "llama-b13368-bin-win-cuda-12.4-x64.zip",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-cuda-12.4-x64.zip",
+    "size": 389543210,
+    "sha256": "3295675782a69300436556f588fc56c3bd09200c6c9a259aca1114c0bcd56654",
+    "folder": "llama",
+    "cuda": "12.4"
+  },
+  {
+    "path": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/cudart-llama-bin-win-cuda-12.4-x64.zip",
+    "size": 391443627,
+    "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+    "folder": "llama",
+    "cuda": "12.4"
+  },
+  {
+    "path": "strata.zip",
+    "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.36/strata-control-0.1.87-windows-x86_64.zip",
+    "size": 66131672,
+    "sha256": "a9c1610036ec7cbd164e5dd05c5cf0e3b1e09149e4475c61d7f0a07f0c368d73",
+    "folder": "Strata"
+  },
+  {
+    "path": "Qwen-3060/Huihui-Qwen3.5-9B-abliterated.Q5_K_M.gguf",
+    "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/419ca34f424adbd9276c09e0271cb6b718e8da1d/Huihui-Qwen3.5-9B-abliterated.Q5_K_M.gguf",
+    "size": 6522004864,
+    "sha256": "946072b16f5d672e60357410f900888f6522b3ae49f241b5bf2142cb89637fb6"
+  },
+  {
+    "path": "Qwen-3060/Huihui-Qwen3.5-9B-abliterated.mmproj-f16.gguf",
+    "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/419ca34f424adbd9276c09e0271cb6b718e8da1d/Huihui-Qwen3.5-9B-abliterated.mmproj-f16.gguf",
+    "size": 918166016,
+    "sha256": "56f07ff42fc9ab24fc06a93dce5a48fb2dbe08bff1a1c6e519d50af450820148"
+  },
+  {
+    "path": "Qwen-3060/Qwen3-VL-8B-Instruct-Uncensored.Q5_K_M.gguf",
+    "url": "https://huggingface.co/mradermacher/Qwen3-VL-8B-Instruct-Uncensored-GGUF/resolve/771c793d51a6a218bb140250b48384be4a1e0a94/Qwen3-VL-8B-Instruct-Uncensored.Q5_K_M.gguf",
+    "size": 5851114208,
+    "sha256": "7dba57fbf51ce44219e0fd634bb667a917d96890b9b3af5c43dcf865e51142e5"
+  },
+  {
+    "path": "Qwen-3060/Qwen3-VL-8B-Instruct-Uncensored.mmproj-f16.gguf",
+    "url": "https://huggingface.co/mradermacher/Qwen3-VL-8B-Instruct-Uncensored-GGUF/resolve/771c793d51a6a218bb140250b48384be4a1e0a94/Qwen3-VL-8B-Instruct-Uncensored.mmproj-f16.gguf",
+    "size": 1159030016,
+    "sha256": "96b26cff05c4f90bf5ad0165bb9b790bda4a0265f01df60e6ec73ae3ea9ba061"
+  },
+  {
+    "path": "Strata/Qwen4-Compact-Uncensored/Qwen4-35B-A3B-Compact-Uncensored.strata",
+    "url": "https://huggingface.co/ddolyniuk/Qwen4-35B-A3B-Compact-Uncensored-Strata/resolve/c55901a70bbfc00148d1945b0a809f8fa07b4da8/Qwen4-35B-A3B-Compact-Uncensored.strata",
+    "size": 11489329152,
+    "sha256": "c38c17d3ab0fc42c493214c495036dd4e22945ed5660aea9557dcefe37cefa7f"
+  },
+  {
+    "path": "Strata/Qwen4-Compact-Uncensored/Qwen4-35B-A3B-PLE-Q4.gguf",
+    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/7075570aadec5c33168c9295521d032bc2b83c48/Qwen4-35B-A3B-PLE-Q4.gguf",
+    "size": 11520226288,
+    "sha256": "2d98fe1c307fa80497dfc5e10ac47afddee0154a210f420431fe51831cda2c60"
+  },
+  {
+    "path": "Strata/Qwen4-Compact-Uncensored/Qwen4-35B-A3B-Vision.strata",
+    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/7075570aadec5c33168c9295521d032bc2b83c48/Qwen4-35B-A3B-Vision.strata",
+    "size": 893190144,
+    "sha256": "950cf1924f70cc7022d77a8608e2530441c877c4668095571392ded39f2005b0"
+  },
+  {
+    "path": "Strata/Qwen4-Compact-Uncensored/tokenizer/tokenizer.json",
+    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/7075570aadec5c33168c9295521d032bc2b83c48/tokenizer/tokenizer.json",
+    "size": 13305274,
+    "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+  },
+  {
+    "path": "Strata/Qwen4-Compact-Uncensored/tokenizer/tokenizer_config.json",
+    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/7075570aadec5c33168c9295521d032bc2b83c48/tokenizer/tokenizer_config.json",
+    "size": 8645,
+    "sha256": "316eca8075beddb07a7b31357de252d0a208b9e550d44ec723459e46c8dafda9"
+  },
+  {
+    "path": "Strata/Qwen4-Compact-Uncensored/tokenizer/chat_template.jinja",
+    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/7075570aadec5c33168c9295521d032bc2b83c48/tokenizer/chat_template.jinja",
+    "size": 11897,
+    "sha256": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0"
+  },
+  {
+    "path": "Strata/Qwen4-Compact-Uncensored/tokenizer/generation_config.json",
+    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/7075570aadec5c33168c9295521d032bc2b83c48/tokenizer/generation_config.json",
+    "size": 201,
+    "sha256": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc"
+  },
+  {
+    "path": "Strata/Qwen4-Compact-Uncensored/tokenizer/tiktoken.model",
+    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/7075570aadec5c33168c9295521d032bc2b83c48/tokenizer/tiktoken.model",
+    "size": 4827458,
+    "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315"
+  },
+  {
+    "path": "Strata/Qwen4-Compact-Uncensored/tokenizer/SHA256SUMS.txt",
+    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/7075570aadec5c33168c9295521d032bc2b83c48/tokenizer/SHA256SUMS.txt",
+    "size": 425,
+    "sha256": "12a1425006a3077374115afe5785ad43701e15eb0dab49aa14941b25d481313c"
+  }
+]

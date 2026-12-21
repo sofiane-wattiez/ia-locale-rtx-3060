@@ -13,7 +13,15 @@ import urllib.request
 import webbrowser
 
 ROOT = Path(__file__).resolve().parent
-MODELS = Path(r"E:\LocalAI-Lab\models\Qwen-3060")
+CONFIG = ROOT / "install" / "models.txt"
+LEGACY = Path(r"E:\LocalAI-Lab\models")
+if CONFIG.is_file():
+    MODEL_ROOT = Path(CONFIG.read_text(encoding="utf-8-sig").strip())
+elif (LEGACY / "Qwen-3060").is_dir():
+    MODEL_ROOT = LEGACY
+else:
+    MODEL_ROOT = ROOT / "models"
+MODELS = MODEL_ROOT / "Qwen-3060"
 NAMES = {"9b": "Huihui-Qwen3.5-9B-abliterated", "8b": "Qwen3-VL-8B-Instruct-Uncensored"}
 PORT = 8091
 URL = f"http://127.0.0.1:{PORT}"

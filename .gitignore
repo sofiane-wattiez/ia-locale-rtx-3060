@@ -7,6 +7,9 @@
 /Installateurs/
 /journaux/
 /models/
+/Qwen-3060/
+/Qwen4-Compact-Uncensored/
+*.invalide-*
 *.log
 *.part
 *.gguf

@@ -1,15 +1,25 @@
 @echo off
-setlocal
+setlocal DisableDelayedExpansion
 cd /d "%~dp0"
+if not exist "Strata\python\python.exe" (
+    echo Lance d'abord Installer IA.cmd dans ce dossier.
+    pause
+    exit /b 1
+)
 title IA locale - RTX 3060
 set "PYTHONUTF8=1"
+set "STRATA_PYTHON="
 set "STRATA_COMPONENTS_DIR=%~dp0Strata-components"
-set "STRATA_DATA_DIR=E:\LocalAI-Lab\models\Strata"
+set "STRATA_INSTALL_DIR=%~dp0install"
+if exist "install\models.txt" (
+    set "STRATA_PROFILE_DIR=%~dp0install\profiles"
+    set "STRATA_SETTINGS_FILE=%~dp0install\settings.json"
+)
 set "STRATA_CMD=%~dp0Strata\bin\strata.cmd"
 :menu
 cls
 echo.
-echo    IA LOCALE    /    RTX 3060 12 Go    /    RAM 64 Go
+echo    IA LOCALE    /    Qwen et Strata
 echo    ----------------------------------------------------
 echo.
 echo    GPU    Texte et images

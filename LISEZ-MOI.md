@@ -35,10 +35,10 @@ Ces mesures ponctuelles excluent le chargement et le traitement de la demande. L
 
 ## Fichiers
 
-L’ensemble des modèles et des données préparées occupe environ 44,7 Go sur E:. Le profil Strata est enregistré dans le compte Windows actuel. Garde le projet et les modèles à leur emplacement pour conserver les chemins du profil.
+L’ensemble des modèles et des données préparées occupe environ 44,7 Go. Après une [installation automatique](README.md), le fichier `install\models.txt` indique le dossier des modèles. Les deux chemins ci-dessous sont relatifs à ce dossier, ou à `E:\LocalAI-Lab\models` sur le PC d’origine.
 
-- Modèles 9B et 8B et projecteurs vision F16 dans `E:\LocalAI-Lab\models\Qwen-3060`.
-- Qwen4, sa table PLE Q4 et ses fichiers de travail dans `E:\LocalAI-Lab\models\Strata\Qwen4-Compact-Uncensored`. Conserve aussi les fichiers convertis par Strata.
+- Modèles 9B et 8B et projecteurs vision F16 dans `Qwen-3060`.
+- Qwen4, sa table PLE Q4 et ses fichiers de travail dans `Strata\Qwen4-Compact-Uncensored`. Conserve aussi les fichiers convertis par Strata.
 - Les dossiers **llama**, **Strata**, **Strata-components** et **install** font partie de l’installation. Le lanceur utilise Python 3.12 livré avec Strata. Aucun changement de Python système ou d’Ollama n’est requis.
 - **journaux** contient les traces de démarrage et les mesures de llama.cpp. **Installateurs** regroupe les téléchargements d’installation. L’interface de bureau Strata est facultative. Le menu utilise la version Terminal et le navigateur.
 
